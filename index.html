@@ -1,0 +1,877 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Media Pembelajaran Interaktif: Teks Eksplanasi (Kelas 8)</title>
+    <style>
+        :root {
+            --primary: #2563eb;
+            --primary-dark: #1d4ed8;
+            --secondary: #0f766e;
+            --accent: #f59e0b;
+            --bg-light: #f8fafc;
+            --surface: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --success: #16a34a;
+            --danger: #dc2626;
+            --radius: 12px;
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.08), 0 2px 4px -2px rgba(0, 0, 0, 0.05);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-light);
+            color: var(--text-main);
+            line-height: 1.6;
+        }
+
+        /* Header */
+        header {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: white;
+            padding: 2rem 1.5rem;
+            text-align: center;
+            box-shadow: var(--shadow);
+        }
+
+        header .badge {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.2);
+            padding: 0.25rem 0.75rem;
+            border-radius: 999px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            letter-spacing: 0.5px;
+        }
+
+        header h1 {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        header p {
+            max-width: 650px;
+            margin: 0 auto;
+            opacity: 0.95;
+            font-size: 1rem;
+        }
+
+        /* Navigation Tabs */
+        .nav-container {
+            background: var(--surface);
+            border-bottom: 1px solid var(--border);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.03);
+        }
+
+        .nav-tabs {
+            max-width: 1000px;
+            margin: 0 auto;
+            display: flex;
+            overflow-x: auto;
+            scrollbar-width: none;
+        }
+
+        .nav-tabs::-webkit-scrollbar {
+            display: none;
+        }
+
+        .tab-btn {
+            flex: 1;
+            min-width: 140px;
+            padding: 1rem;
+            border: none;
+            background: none;
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: var(--text-muted);
+            cursor: pointer;
+            border-bottom: 3px solid transparent;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+        }
+
+        .tab-btn:hover {
+            color: var(--primary);
+            background: #f1f5f9;
+        }
+
+        .tab-btn.active {
+            color: var(--primary);
+            border-bottom-color: var(--primary);
+            background: #eff6ff;
+        }
+
+        /* Main Content */
+        main {
+            max-width: 1000px;
+            margin: 2rem auto;
+            padding: 0 1.25rem 4rem;
+        }
+
+        .tab-content {
+            display: none;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Cards & Sections */
+        .card {
+            background: var(--surface);
+            border-radius: var(--radius);
+            padding: 1.75rem;
+            margin-bottom: 1.5rem;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border);
+        }
+
+        .card h2 {
+            color: var(--primary-dark);
+            font-size: 1.4rem;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .card h3 {
+            font-size: 1.15rem;
+            margin: 1.25rem 0 0.5rem;
+            color: var(--secondary);
+        }
+
+        /* Concept Grid */
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.25rem;
+            margin-top: 1rem;
+        }
+
+        .info-box {
+            background: #f8fafc;
+            border-left: 4px solid var(--primary);
+            padding: 1.1rem;
+            border-radius: 0 8px 8px 0;
+        }
+
+        .info-box.teal {
+            border-left-color: var(--secondary);
+        }
+
+        .info-box.amber {
+            border-left-color: var(--accent);
+        }
+
+        /* Interactive Accordion / Structure Explorer */
+        .structure-item {
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            margin-bottom: 0.75rem;
+            overflow: hidden;
+        }
+
+        .structure-header {
+            background: #f1f5f9;
+            padding: 1rem 1.25rem;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: background 0.2s;
+        }
+
+        .structure-header:hover {
+            background: #e2e8f0;
+        }
+
+        .structure-body {
+            padding: 1.25rem;
+            display: none;
+            background: white;
+            border-top: 1px solid var(--border);
+        }
+
+        .structure-item.open .structure-body {
+            display: block;
+        }
+
+        .structure-item.open .arrow {
+            transform: rotate(180deg);
+        }
+
+        /* Interactive Text Analyzer */
+        .filter-bar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-bottom: 1.25rem;
+            padding: 0.75rem;
+            background: #f1f5f9;
+            border-radius: 8px;
+        }
+
+        .filter-btn {
+            padding: 0.5rem 1rem;
+            border: 1px solid var(--border);
+            background: white;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.85rem;
+            font-weight: 600;
+            transition: all 0.2s;
+        }
+
+        .filter-btn.active {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+
+        .sample-text-box {
+            background: #fffbeb;
+            border: 1px solid #fde68a;
+            padding: 1.5rem;
+            border-radius: 8px;
+            font-size: 1.05rem;
+        }
+
+        .paragraph-block {
+            margin-bottom: 1rem;
+            padding: 0.75rem;
+            border-radius: 6px;
+            transition: all 0.3s;
+            position: relative;
+        }
+
+        .struct-tag {
+            display: none;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            padding: 0.2rem 0.5rem;
+            border-radius: 4px;
+            margin-bottom: 0.4rem;
+        }
+
+        /* Highlight modes */
+        .show-struktur .p-umum { background: #dbeafe; border-left: 4px solid #2563eb; }
+        .show-struktur .p-umum .struct-tag { display: inline-block; background: #2563eb; color: white; }
+
+        .show-struktur .p-deret { background: #ccfbf1; border-left: 4px solid #0f766e; }
+        .show-struktur .p-deret .struct-tag { display: inline-block; background: #0f766e; color: white; }
+
+        .show-struktur .p-interpretasi { background: #fef3c7; border-left: 4px solid #d97706; }
+        .show-struktur .p-interpretasi .struct-tag { display: inline-block; background: #d97706; color: white; }
+
+        .hl-kausal, .hl-kronologis, .hl-istilah {
+            padding: 0.1rem 0.3rem;
+            border-radius: 4px;
+            transition: all 0.2s;
+        }
+
+        .show-kausal .hl-kausal { background: #fecaca; color: #991b1b; font-weight: 600; border-bottom: 2px solid #dc2626; }
+        .show-kronologis .hl-kronologis { background: #bbf7d0; color: #166534; font-weight: 600; border-bottom: 2px solid #16a34a; }
+        .show-istilah .hl-istilah { background: #e9d5ff; color: #6b21a8; font-weight: 600; border-bottom: 2px solid #9333ea; }
+
+        /* Sorting Game (Susun Paragraf) */
+        .sort-list {
+            list-style: none;
+            margin: 1rem 0;
+        }
+
+        .sort-item {
+            background: white;
+            border: 1px solid var(--border);
+            padding: 1rem;
+            margin-bottom: 0.75rem;
+            border-radius: 8px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1rem;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+        }
+
+        .sort-controls {
+            display: flex;
+            flex-direction: column;
+            gap: 0.25rem;
+        }
+
+        .move-btn {
+            background: #f1f5f9;
+            border: 1px solid var(--border);
+            border-radius: 4px;
+            padding: 0.25rem 0.6rem;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .move-btn:hover {
+            background: #e2e8f0;
+        }
+
+        /* Quiz Section */
+        .quiz-question {
+            margin-bottom: 1.5rem;
+            padding-bottom: 1.5rem;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .quiz-question:last-child {
+            border-bottom: none;
+        }
+
+        .options-list {
+            display: flex;
+            flex-direction: column;
+            gap: 0.6rem;
+            margin-top: 0.75rem;
+        }
+
+        .option-label {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.75rem;
+            padding: 0.85rem 1rem;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .option-label:hover {
+            background: #f8fafc;
+            border-color: var(--primary);
+        }
+
+        .option-label input[type="radio"] {
+            margin-top: 0.25rem;
+        }
+
+        .option-label.correct {
+            background: #dcfce7;
+            border-color: var(--success);
+            color: #14532d;
+        }
+
+        .option-label.wrong {
+            background: #fee2e2;
+            border-color: var(--danger);
+            color: #7f1d1d;
+        }
+
+        .feedback-text {
+            margin-top: 0.5rem;
+            font-size: 0.9rem;
+            font-weight: 600;
+            display: none;
+        }
+
+        /* Buttons */
+        .btn {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 0.75rem 1.5rem;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .btn:hover {
+            background: var(--primary-dark);
+        }
+
+        .btn-secondary {
+            background: var(--secondary);
+        }
+
+        .btn-secondary:hover {
+            background: #0d9488;
+        }
+
+        .result-banner {
+            padding: 1.25rem;
+            border-radius: 8px;
+            margin-top: 1rem;
+            font-weight: 600;
+            display: none;
+        }
+
+        .result-banner.success {
+            background: #dcfce7;
+            color: #166534;
+            border: 1px solid #86efac;
+        }
+
+        .result-banner.warning {
+            background: #fef3c7;
+            color: #92400e;
+            border: 1px solid #fde68a;
+        }
+
+        /* Table */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1rem 0;
+        }
+
+        th, td {
+            padding: 0.75rem 1rem;
+            text-align: left;
+            border: 1px solid var(--border);
+        }
+
+        th {
+            background: #f1f5f9;
+            color: var(--primary-dark);
+        }
+
+        @media (max-width: 600px) {
+            header h1 { font-size: 1.5rem; }
+            .card { padding: 1.25rem; }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="badge">Bahasa Indonesia • SMP Kelas VIII</div>
+    <h1>Teks Eksplanasi</h1>
+    <p>Memahami proses terjadinya fenomena alam, sosial, dan budaya secara ilmiah, logis, dan sistematis.</p>
+</header>
+
+<div class="nav-container">
+    <nav class="nav-tabs" role="tablist">
+        <button class="tab-btn active" onclick="switchTab('materi', this)">📚 1. Konsep & Ciri</button>
+        <button class="tab-btn" onclick="switchTab('struktur', this)">🏗️ 2. Struktur & Bahasa</button>
+        <button class="tab-btn" onclick="switchTab('analisis', this)">🔍 3. Bedah Teks</button>
+        <button class="tab-btn" onclick="switchTab('latihan', this)">🧩 4. Susun Paragraf</button>
+        <button class="tab-btn" onclick="switchTab('kuis', this)">🎯 5. Kuis Evaluasi</button>
+    </nav>
+</div>
+
+<main>
+    <!-- TAB 1: KONSEP & CIRI -->
+    <section id="materi" class="tab-content active">
+        <div class="card">
+            <h2>💡 Apa itu Teks Eksplanasi?</h2>
+            <p><strong>Teks eksplanasi</strong> adalah teks yang berisi penjelasan tentang proses mengapa dan bagaimana suatu fenomena dapat terjadi, baik berupa fenomena alam, ilmu pengetahuan, sosial, maupun budaya.</p>
+            <p style="margin-top: 0.75rem;">Teks ini selalu didasarkan pada <strong>hubungan sebab-akibat (kausalitas)</strong> dan <strong>urutan waktu (kronologis)</strong> berdasarkan fakta ilmiah, bukan sekadar opini atau karangan penulis.</p>
+
+            <div class="grid-2">
+                <div class="info-box">
+                    <strong>🌋 Contoh Fenomena Alam</strong>
+                    <p style="font-size: 0.92rem; margin-top: 0.3rem;">Terjadinya pelangi, proses hujan, gempa bumi tektonik, tsunami, gerhana matahari, dan tanah longsor.</p>
+                </div>
+                <div class="info-box teal">
+                    <strong>🏙️ Contoh Fenomena Sosial & Budaya</strong>
+                    <p style="font-size: 0.92rem; margin-top: 0.3rem;">Kemacetan lalu lintas, urbanisasi, pengangguran, penyebaran hoaks, hingga tradisi mudik Lebaran.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>📌 Ciri-Ciri Utama Teks Eksplanasi</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th style="width: 30%;">Aspek</th>
+                        <th>Penjelasan</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Bersifat Faktual</strong></td>
+                        <td>Informasi yang dimuat berdasarkan fakta nyata dan dapat dibuktikan kebenarannya secara ilmiah.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Bersifat Informatif</strong></td>
+                        <td>Bertujuan memberikan pengetahuan dan penjelasan proses kepada pembaca, bukan memengaruhi/membujuk.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Fokus pada Hal Umum</strong></td>
+                        <td>Membahas fenomena secara umum (generik), misalnya <em>tsunami, hujan, banjir</em>, bukan tokoh individual.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Pola Pengembangan</strong></td>
+                        <td>Menggunakan pola <strong>kausalitas</strong> (sebab-akibat) dan <strong>kronologis</strong> (urutan proses kejadian).</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <!-- TAB 2: STRUKTUR & KAIDAH KEBAHASAAN -->
+    <section id="struktur" class="tab-content">
+        <div class="card">
+            <h2>🏗️ Struktur Teks Eksplanasi</h2>
+            <p style="margin-bottom: 1rem;">Klik setiap bagian struktur di bawah ini untuk melihat penjelasan detailnya:</p>
+
+            <div class="structure-item open">
+                <div class="structure-header" onclick="toggleAccordion(this)">
+                    <span>1. Identifikasi Fenomena (Pernyataan Umum)</span>
+                    <span class="arrow">▼</span>
+                </div>
+                <div class="structure-body">
+                    <p>Berisi gambaran awal atau pengenalan umum mengenai fenomena yang akan dibahas. Bagian ini menjawab pertanyaan <em>"Apa fenomena tersebut?"</em> secara ringkas dan jelas.</p>
+                </div>
+            </div>
+
+            <div class="structure-item">
+                <div class="structure-header" onclick="toggleAccordion(this)">
+                    <span>2. Rangkaian Kejadian (Deretan Penjelas)</span>
+                    <span class="arrow">▼</span>
+                </div>
+                <div class="structure-body">
+                    <p>Bagian inti yang merinci proses terjadinya fenomena secara bertahap. Disusun berdasarkan pola <strong>sebab-akibat</strong> (mengapa terjadi) dan <strong>kronologis</strong> (bagaimana tahapan prosesnya dari awal hingga akhir).</p>
+                </div>
+            </div>
+
+            <div class="structure-item">
+                <div class="structure-header" onclick="toggleAccordion(this)">
+                    <span>3. Ulasan (Interpretasi)</span>
+                    <span class="arrow">▼</span>
+                </div>
+                <div class="structure-body">
+                    <p>Berisi kesimpulan, tanggapan, atau penilaian penulis mengenai konsekuensi maupun makna dari fenomena yang telah dijelaskan sebelumnya. (Bersifat opsional, namun umumnya ada sebagai penutup).</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>✍️ Kaidah Kebahasaan Teks Eksplanasi</h2>
+            <div class="grid-2">
+                <div class="info-box">
+                    <strong>1. Konjungsi Kausalitas (Sebab-Akibat)</strong>
+                    <p style="font-size: 0.92rem; margin-top: 0.3rem;">Kata hubung yang menyatakan sebab atau akibat. Contoh: <em>sebab, karena, akibatnya, sehingga, oleh sebab itu, berdampak pada.</em></p>
+                </div>
+                <div class="info-box teal">
+                    <strong>2. Konjungsi Kronologis (Urutan Waktu)</strong>
+                    <p style="font-size: 0.92rem; margin-top: 0.3rem;">Kata hubung yang menyatakan urutan proses. Contoh: <em>kemudian, lalu, setelah itu, pada akhirnya, selanjutnya.</em></p>
+                </div>
+                <div class="info-box amber">
+                    <strong>3. Kata Benda Fenomena (Nomina Umum)</strong>
+                    <p style="font-size: 0.92rem; margin-top: 0.3rem;">Merujuk pada jenis fenomena secara umum, bukan kata ganti orang. Contoh: <em>gerhana, kabut asap, erosi, penguapan.</em></p>
+                </div>
+                <div class="info-box">
+                    <strong>4. Kata Teknis / Istilah Ilmiah</strong>
+                    <p style="font-size: 0.92rem; margin-top: 0.3rem;">Istilah khusus sesuai bidang ilmu yang dibahas. Contoh: <em>kondensasi, presipitasi, lempeng tektonik, atmosfer.</em></p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- TAB 3: BEDAH TEKS INTERAKTIF -->
+    <section id="analisis" class="tab-content">
+        <div class="card">
+            <h2>🔍 Laboratorium Bedah Teks Eksplanasi</h2>
+            <p>Gunakan tombol filter di bawah ini untuk menyoroti <strong>struktur</strong> maupun <strong>kaidah kebahasaan</strong> pada contoh teks eksplanasi berikut!</p>
+
+            <div class="filter-bar" style="margin-top: 1rem;">
+                <button class="filter-btn active" onclick="setHighlight('normal', this)">Teks Normal</button>
+                <button class="filter-btn" onclick="setHighlight('struktur', this)">🏗️ Sorot Struktur</button>
+                <button class="filter-btn" onclick="setHighlight('kausal', this)">🔴 Konjungsi Kausalitas</button>
+                <button class="filter-btn" onclick="setHighlight('kronologis', this)">🟢 Konjungsi Kronologis</button>
+                <button class="filter-btn" onclick="setHighlight('istilah', this)">🟣 Istilah Teknis</button>
+            </div>
+
+            <div id="interactive-text" class="sample-text-box">
+                <h3 style="margin-top: 0; color: #1e293b; text-align: center; margin-bottom: 1rem;">Proses Terjadinya Pelangi</h3>
+
+                <div class="paragraph-block p-umum">
+                    <span class="struct-tag">1. Identifikasi Fenomena (Pernyataan Umum)</span>
+                    <p>Pelangi merupakan fenomena optik dan meteorologi yang muncul berupa busur spektrum warna di langit. Fenomena alam yang indah ini biasanya terlihat sesaat setelah hujan turun ketika cahaya matahari bersinar cerah.</p>
+                </div>
+
+                <div class="paragraph-block p-deret">
+                    <span class="struct-tag">2. Rangkaian Kejadian (Deretan Penjelas)</span>
+                    <p>Proses terbentuknya pelangi dimulai ketika cahaya matahari melewati tetesan air hujan yang masih melayang di udara. Cahaya putih dari matahari tersebut mengalami proses <span class="hl-istilah">pembiasan (refraksi)</span> saat memasuki butiran air <span class="hl-kausal">karena</span> adanya perbedaan kerapatan medium antara udara dan air. <span class="hl-kronologis">Setelah itu</span>, cahaya dipantulkan di bagian belakang dinding tetesan air dan kembali dibiaskan saat keluar menuju udara. <span class="hl-kausal">Akibatnya</span>, cahaya putih terurai melalui proses <span class="hl-istilah">dispersi cahaya</span> menjadi tujuh <span class="hl-istilah">spektrum warna</span>, yakni merah, jingga, kuning, hijau, biru, nila, dan ungu. <span class="hl-kronologis">Pada akhirnya</span>, pengamat yang membelakangi matahari akan melihat lengkungan warna-warni tersebut pada sudut sekitar 40 hingga 42 derajat.</p>
+                </div>
+
+                <div class="paragraph-block p-interpretasi">
+                    <span class="struct-tag">3. Ulasan (Interpretasi)</span>
+                    <p>Dengan demikian, pelangi bukanlah benda padat yang dapat disentuh ujungnya, melainkan ilusi optik alami hasil perpaduan cahaya matahari dan titik-titik air hujan. Fenomena ini menjadi bukti nyata hukum fisika cahaya yang bekerja secara harmonis di alam semesta.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- TAB 4: LATIHAN SUSUN PARAGRAF -->
+    <section id="latihan" class="tab-content">
+        <div class="card">
+            <h2>🧩 Tantangan Menyusun Struktur Teks</h2>
+            <p>Paragraf-paragraf tentang <strong>"Terjadinya Banjir Bandang"</strong> di bawah ini masih tersusun acak. Gunakan tombol panah <strong>▲ / ▼</strong> untuk mengurutkannya menjadi teks eksplanasi yang tepat (<em>Identifikasi Fenomena → Rangkaian Kejadian → Ulasan</em>)!</p>
+
+            <ul id="sortable-list" class="sort-list">
+                <li class="sort-item" data-order="2">
+                    <div>
+                        <strong>Paragraf A:</strong>
+                        <p style="font-size: 0.95rem; margin-top: 0.25rem;">Proses ini terjadi ketika hujan berintensitas tinggi mengguyur wilayah hulu sungai secara terus-menerus. Akibatnya, tanah yang gundul tidak mampu menyerap air dengan optimal sehingga membentuk bendungan alami dari tumpukan ranting dan lumpur. Ketika bendungan alami tersebut jebol, air bah meluncur deras membawa material ke hilir.</p>
+                    </div>
+                    <div class="sort-controls">
+                        <button class="move-btn" onclick="moveItem(this, -1)" title="Geser ke atas">▲</button>
+                        <button class="move-btn" onclick="moveItem(this, 1)" title="Geser ke bawah">▼</button>
+                    </div>
+                </li>
+                <li class="sort-item" data-order="3">
+                    <div>
+                        <strong>Paragraf B:</strong>
+                        <p style="font-size: 0.95rem; margin-top: 0.25rem;">Oleh sebab itu, banjir bandang bukan sekadar bencana alam biasa, melainkan cerminan rusaknya keseimbangan ekosistem hulu. Menjaga kelestarian hutan dan tidak membuang sampah ke aliran sungai merupakan langkah krusial untuk mencegah terulangnya fenomena destruktif ini.</p>
+                    </div>
+                    <div class="sort-controls">
+                        <button class="move-btn" onclick="moveItem(this, -1)" title="Geser ke atas">▲</button>
+                        <button class="move-btn" onclick="moveItem(this, 1)" title="Geser ke bawah">▼</button>
+                    </div>
+                </li>
+                <li class="sort-item" data-order="1">
+                    <div>
+                        <strong>Paragraf C:</strong>
+                        <p style="font-size: 0.95rem; margin-top: 0.25rem;">Banjir bandang adalah banjir besar yang datang secara tiba-tiba dengan debit air yang sangat tinggi serta membawa material lumpur, batu, dan batang pohon. Bencana hidrometeorologi ini sering melanda wilayah dataran rendah di sekitar aliran sungai.</p>
+                    </div>
+                    <div class="sort-controls">
+                        <button class="move-btn" onclick="moveItem(this, -1)" title="Geser ke atas">▲</button>
+                        <button class="move-btn" onclick="moveItem(this, 1)" title="Geser ke bawah">▼</button>
+                    </div>
+                </li>
+            </ul>
+
+            <button class="btn" onclick="checkOrder()">Periksa Urutan Struktur</button>
+            <div id="sort-result" class="result-banner"></div>
+        </div>
+    </section>
+
+    <!-- TAB 5: KUIS EVALUASI -->
+    <section id="kuis" class="tab-content">
+        <div class="card">
+            <h2>🎯 Kuis Evaluasi Pemahaman</h2>
+            <p style="margin-bottom: 1.25rem;">Pilihlah satu jawaban yang paling tepat untuk setiap soal di bawah ini!</p>
+
+            <form id="quiz-form">
+                <!-- Soal 1 -->
+                <div class="quiz-question" data-answer="b">
+                    <p><strong>1. Tujuan utama penulisan teks eksplanasi adalah...</strong></p>
+                    <div class="options-list">
+                        <label class="option-label"><input type="radio" name="q1" value="a"> Memengaruhi pembaca agar setuju dengan opini penulis tentang suatu peristiwa.</label>
+                        <label class="option-label"><input type="radio" name="q1" value="b"> Menjelaskan proses terjadinya suatu fenomena secara logis berdasarkan sebab-akibat.</label>
+                        <label class="option-label"><input type="radio" name="q1" value="c"> Menggambarkan keindahan suatu objek wisata secara rinci agar pembaca tertarik.</label>
+                        <label class="option-label"><input type="radio" name="q1" value="d"> Menceritakan pengalaman pribadi tokoh saat menghadapi bencana alam.</label>
+                    </div>
+                    <div class="feedback-text"></div>
+                </div>
+
+                <!-- Soal 2 -->
+                <div class="quiz-question" data-answer="c">
+                    <p><strong>2. Manakah topik berikut yang PALING tepat dikembangkan menjadi teks eksplanasi?</strong></p>
+                    <div class="options-list">
+                        <label class="option-label"><input type="radio" name="q2" value="a"> Cara Membuat Kue Bolu Kukus Tanpa Mixer</label>
+                        <label class="option-label"><input type="radio" name="q2" value="b"> Keindahan Pantai Tanjung Lesung saat Matahari Terbenam</label>
+                        <label class="option-label"><input type="radio" name="q2" value="c"> Proses Terjadinya Gempa Bumi Tektonik dan Dampaknya</label>
+                        <label class="option-label"><input type="radio" name="q2" value="d"> Pentingnya Sarapan Pagi bagi Konsentrasi Belajar Siswa</label>
+                    </div>
+                    <div class="feedback-text"></div>
+                </div>
+
+                <!-- Soal 3 -->
+                <div class="quiz-question" data-answer="a">
+                    <p><strong>3. Perhatikan kalimat berikut:</strong><br><em>"Penebangan hutan secara liar menyebabkan berkurangnya daerah resapan air, sehingga risiko tanah longsor meningkat tajam saat musim hujan."</em><br>Konjungsi kausalitas yang terdapat pada kalimat tersebut adalah...</p>
+                    <div class="options-list">
+                        <label class="option-label"><input type="radio" name="q3" value="a"> menyebabkan, sehingga</label>
+                        <label class="option-label"><input type="radio" name="q3" value="b"> secara, saat</label>
+                        <label class="option-label"><input type="radio" name="q3" value="c"> berkurangnya, meningkat</label>
+                        <label class="option-label"><input type="radio" name="q3" value="d"> hutan, musim</label>
+                    </div>
+                    <div class="feedback-text"></div>
+                </div>
+
+                <!-- Soal 4 -->
+                <div class="quiz-question" data-answer="d">
+                    <p><strong>4. Bagian struktur teks eksplanasi yang berisi rincian proses bertahap tentang bagaimana dan mengapa suatu fenomena terjadi disebut...</strong></p>
+                    <div class="options-list">
+                        <label class="option-label"><input type="radio" name="q4" value="a"> Orientasi</label>
+                        <label class="option-label"><input type="radio" name="q4" value="b"> Identifikasi Fenomena</label>
+                        <label class="option-label"><input type="radio" name="q4" value="c"> Ulasan (Interpretasi)</label>
+                        <label class="option-label"><input type="radio" name="q4" value="d"> Rangkaian Kejadian (Deretan Penjelas)</label>
+                    </div>
+                    <div class="feedback-text"></div>
+                </div>
+
+                <!-- Soal 5 -->
+                <div class="quiz-question" data-answer="b">
+                    <p><strong>5. Berikut ini yang BUKAN merupakan ciri kebahasaan teks eksplanasi adalah...</strong></p>
+                    <div class="options-list">
+                        <label class="option-label"><input type="radio" name="q5" value="a"> Menggunakan kata teknis atau istilah ilmiah.</label>
+                        <label class="option-label"><input type="radio" name="q5" value="b"> Banyak menggunakan kata ganti orang pertama seperti <em>aku</em> dan <em>kami</em>.</label>
+                        <label class="option-label"><input type="radio" name="q5" value="c"> Menggunakan konjungsi kronologis seperti <em>kemudian</em> dan <em>setelah itu</em>.</label>
+                        <label class="option-label"><input type="radio" name="q5" value="d"> Menggunakan kata benda yang merujuk pada jenis fenomena umum.</label>
+                    </div>
+                    <div class="feedback-text"></div>
+                </div>
+
+                <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
+                    <button type="button" class="btn" onclick="gradeQuiz()">Kirim & Lihat Nilai</button>
+                    <button type="button" class="btn btn-secondary" onclick="resetQuiz()">Ulangi Kuis</button>
+                </div>
+            </form>
+
+            <div id="quiz-score-banner" class="result-banner"></div>
+        </div>
+    </section>
+</main>
+
+<script>
+    // Navigasi Tab
+    function switchTab(tabId, btnElement) {
+        document.querySelectorAll('.tab-content').forEach(sec => sec.classList.remove('active'));
+        document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+
+        document.getElementById(tabId).classList.add('active');
+        btnElement.classList.add('active');
+    }
+
+    // Accordion Struktur
+    function toggleAccordion(headerEl) {
+        const item = headerEl.parentElement;
+        item.classList.toggle('open');
+    }
+
+    // Bedah Teks Highlighter
+    function setHighlight(mode, btnElement) {
+        const box = document.getElementById('interactive-text');
+        box.className = 'sample-text-box'; // reset kelas
+
+        document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+        btnElement.classList.add('active');
+
+        if (mode !== 'normal') {
+            box.classList.add('show-' + mode);
+        }
+    }
+
+    // Permainan Urutkan Paragraf
+    function moveItem(btn, direction) {
+        const item = btn.closest('.sort-item');
+        const list = item.parentElement;
+        if (direction === -1 && item.previousElementSibling) {
+            list.insertBefore(item, item.previousElementSibling);
+        } else if (direction === 1 && item.nextElementSibling) {
+            list.insertBefore(item.nextElementSibling, item);
+        }
+    }
+
+    function checkOrder() {
+        const items = document.querySelectorAll('#sortable-list .sort-item');
+        const currentOrder = Array.from(items).map(el => el.getAttribute('data-order'));
+        const banner = document.getElementById('sort-result');
+
+        banner.style.display = 'block';
+        if (currentOrder.join(',') === '1,2,3') {
+            banner.className = 'result-banner success';
+            banner.innerHTML = '🎉 Luar biasa! Urutanmu tepat: Paragraf C (Identifikasi Fenomena) → Paragraf A (Rangkaian Kejadian) → Paragraf B (Ulasan).';
+        } else {
+            banner.className = 'result-banner warning';
+            banner.innerHTML = '🤔 Belum tepat. Petunjuk: Mulailah dengan definisi umum banjir bandang, dilanjutkan proses terjadinya hujan & jebolnya bendungan alami, lalu ditutup dengan kesimpulan/saran.';
+        }
+    }
+
+    // Sistem Penilaian Kuis
+    const explanations = [
+        "Teks eksplanasi menjelaskan proses terjadinya fenomena berdasarkan fakta dan hubungan sebab-akibat.",
+        "Gempa bumi tektonik adalah fenomena alam yang memiliki proses sebab-akibat ilmiah.",
+        "Kata 'menyebabkan' dan 'sehingga' menunjukkan hubungan sebab dan akibat (kausalitas).",
+        "Rangkaian kejadian (deretan penjelas) menguraikan tahapan proses terjadinya fenomena secara rinci.",
+        "Teks eksplanasi bersifat objektif dan umum, sehingga menghindari kata ganti orang pertama (aku/kami)."
+    ];
+
+    function gradeQuiz() {
+        const questions = document.querySelectorAll('.quiz-question');
+        let score = 0;
+        let answeredCount = 0;
+
+        questions.forEach((q, idx) => {
+            const correctAns = q.getAttribute('data-answer');
+            const selected = q.querySelector('input[type="radio"]:checked');
+            const labels = q.querySelectorAll('.option-label');
+            const feedback = q.querySelector('.feedback-text');
+
+            labels.forEach(l => l.classList.remove('correct', 'wrong'));
+
+            if (selected) {
+                answeredCount++;
+                const parentLabel = selected.closest('.option-label');
+                if (selected.value === correctAns) {
+                    score++;
+                    parentLabel.classList.add('correct');
+                    feedback.style.color = '#16a34a';
+                    feedback.textContent = '✓ Benar! ' + explanations[idx];
+                } else {
+                    parentLabel.classList.add('wrong');
+                    q.querySelector(`input[value="${correctAns}"]`).closest('.option-label').classList.add('correct');
+                    feedback.style.color = '#dc2626';
+                    feedback.textContent = '✕ Kurang tepat. ' + explanations[idx];
+                }
+                feedback.style.display = 'block';
+            }
+        });
+
+        const banner = document.getElementById('quiz-score-banner');
+        banner.style.display = 'block';
+
+        if (answeredCount < questions.length) {
+            banner.className = 'result-banner warning';
+            banner.textContent = `Kamu baru menjawab ${answeredCount} dari ${questions.length} soal. Lengkapi semua jawaban terlebih dahulu!`;
+            return;
+        }
+
+        const finalScore = score * 20;
+        if (finalScore >= 80) {
+            banner.className = 'result-banner success';
+            banner.textContent = `🏆 Hebat! Nilai kamu: ${finalScore}/100 (${score} dari ${questions.length} benar). Kamu sudah menguasai materi Teks Eksplanasi!`;
+        } else {
+            banner.className = 'result-banner warning';
+            banner.textContent = `📚 Nilai kamu: ${finalScore}/100 (${score} dari ${questions.length} benar). Coba pelajari kembali pembahasan di atas dan ulangi kuisnya!`;
+        }
+    }
+
+    function resetQuiz() {
+        document.getElementById('quiz-form').reset();
+        document.querySelectorAll('.option-label').forEach(l => l.classList.remove('correct', 'wrong'));
+        document.querySelectorAll('.feedback-text').forEach(f => f.style.display = 'none');
+        document.getElementById('quiz-score-banner').style.display = 'none';
+    }
+</script>
+
+</body>
+</html>
